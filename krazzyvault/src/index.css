@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  /* Colours — Midnight Neon from design.md §2.2 */
+  --kv-void-black:     #0A0F1E;
+  --kv-obsidian:       #121929;
+  --kv-carbon:         #1C2A40;
+  --kv-steel:          #2D3F58;
+  --kv-neon-cyan:      #00D4FF;
+  --kv-electric-blue:  #0088CC;
+  --kv-arctic-white:   #E8F4FF;
+  --kv-mist:           #8892A4;
+  --kv-success:        #00C896;
+  --kv-warning:        #FFB300;
+  --kv-danger:         #FF4444;
+
+  /* Spacing — 4px grid from design.md §2.4 */
+  --kv-space-1: 4px;
+  --kv-space-2: 8px;
+  --kv-space-3: 12px;
+  --kv-space-4: 16px;
+  --kv-space-5: 20px;
+  --kv-space-6: 24px;
+  --kv-space-8: 32px;
+  --kv-space-10: 40px;
+  --kv-space-12: 48px;
+  --kv-space-16: 64px;
+
+  /* Typography System from design.md §2.3 */
+  --kv-font-primary: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --kv-font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  
+  /* Scale */
+  --kv-text-10: 10px;
+  --kv-text-12: 12px;
+  --kv-text-14: 14px;
+  --kv-text-16: 16px;
+  --kv-text-20: 20px;
+  --kv-text-24: 24px;
+  --kv-text-32: 32px;
+  --kv-text-48: 48px;
+
+  /* Border Radii */
+  --kv-radius-sm: 4px;
+  --kv-radius-md: 8px;
+  --kv-radius-lg: 12px;
+  --kv-radius-xl: 16px;
+  --kv-radius-full: 9999px;
+
+  /* Glassmorphism / Blur from design.md §2.1 */
+  --kv-blur-sm: 8px;
+  --kv-blur-md: 16px;
+  --kv-blur-lg: 24px;
+  --kv-glass-opacity: 0.6;
+  --kv-glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Animation speed from design.md §5.1 */
+  --kv-anim-speed: 1;
+}
+
+@theme {
+  --color-void-black: var(--kv-void-black);
+  --color-obsidian: var(--kv-obsidian);
+  --color-carbon: var(--kv-carbon);
+  --color-steel: var(--kv-steel);
+  --color-neon-cyan: var(--kv-neon-cyan);
+  --color-electric-blue: var(--kv-electric-blue);
+  --color-arctic-white: var(--kv-arctic-white);
+  --color-mist: var(--kv-mist);
+  --color-success-green: var(--kv-success);
+  --color-warning-amber: var(--kv-warning);
+  --color-danger-red: var(--kv-danger);
+
+  --font-sans: var(--kv-font-primary);
+  --font-mono: var(--kv-font-mono);
+}
+
+body {
+  background-color: var(--kv-void-black);
+  color: var(--kv-arctic-white);
+  font-family: var(--kv-font-primary);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
