@@ -1,18 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Colours — Midnight Neon from design.md §2.2 */
-  --kv-void-black:     #0A0F1E;
-  --kv-obsidian:       #121929;
+  /* Colours — Functional Names from prompts.md §0.8 */
+  --kv-color-bg:             #0A0F1E; /* Void Black */
+  --kv-color-surface:        #121929; /* Obsidian */
+  --kv-color-border:         #2D3F58; /* Steel */
+  --kv-color-accent:         #00D4FF; /* Neon Cyan */
+  --kv-color-text-primary:   #E8F4FF; /* Arctic White */
+  --kv-color-text-secondary: #8892A4; /* Mist */
+  --kv-color-success:        #00C896; /* Success Green */
+  --kv-color-warning:        #FFB300; /* Warning Amber */
+  --kv-color-danger:         #FF4444; /* Danger Red */
+
+  /* Legacy descriptive names for compatibility if needed elsewhere */
+  --kv-void-black:     var(--kv-color-bg);
+  --kv-obsidian:       var(--kv-color-surface);
   --kv-carbon:         #1C2A40;
-  --kv-steel:          #2D3F58;
-  --kv-neon-cyan:      #00D4FF;
+  --kv-steel:          var(--kv-color-border);
+  --kv-neon-cyan:      var(--kv-color-accent);
   --kv-electric-blue:  #0088CC;
-  --kv-arctic-white:   #E8F4FF;
-  --kv-mist:           #8892A4;
-  --kv-success:        #00C896;
-  --kv-warning:        #FFB300;
-  --kv-danger:         #FF4444;
+  --kv-arctic-white:   var(--kv-color-text-primary);
+  --kv-mist:           var(--kv-color-text-secondary);
+  --kv-success:        var(--kv-color-success);
+  --kv-warning:        var(--kv-color-warning);
+  --kv-danger:         var(--kv-color-danger);
 
   /* Spacing — 4px grid from design.md §2.4 */
   --kv-space-1: 4px;
@@ -59,25 +70,23 @@
 }
 
 @theme {
-  --color-void-black: var(--kv-void-black);
-  --color-obsidian: var(--kv-obsidian);
-  --color-carbon: var(--kv-carbon);
-  --color-steel: var(--kv-steel);
-  --color-neon-cyan: var(--kv-neon-cyan);
-  --color-electric-blue: var(--kv-electric-blue);
-  --color-arctic-white: var(--kv-arctic-white);
-  --color-mist: var(--kv-mist);
-  --color-success-green: var(--kv-success);
-  --color-warning-amber: var(--kv-warning);
-  --color-danger-red: var(--kv-danger);
+  --color-bg: var(--kv-color-bg);
+  --color-surface: var(--kv-color-surface);
+  --color-border: var(--kv-color-border);
+  --color-accent: var(--kv-color-accent);
+  --color-text-primary: var(--kv-color-text-primary);
+  --color-text-secondary: var(--kv-color-text-secondary);
+  --color-success: var(--kv-color-success);
+  --color-warning: var(--kv-color-warning);
+  --color-danger: var(--kv-color-danger);
 
   --font-sans: var(--kv-font-primary);
   --font-mono: var(--kv-font-mono);
 }
 
 body {
-  background-color: var(--kv-void-black);
-  color: var(--kv-arctic-white);
+  background-color: var(--kv-color-bg);
+  color: var(--kv-color-text-primary);
   font-family: var(--kv-font-primary);
   margin: 0;
   -webkit-font-smoothing: antialiased;
