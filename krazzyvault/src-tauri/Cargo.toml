@@ -21,7 +21,7 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-shell = "2"
 tauri-plugin-opener = "2"
-sqlx = { version = "0.8", features = ["sqlite", "runtime-tokio-rustls"] }
+sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio-rustls", "macros"] }
 argon2 = "0.5"
 aes-gcm = "0.10"
 rand = "0.8"
@@ -38,8 +38,11 @@ interprocess = "2"
 thiserror = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+hex = "0.4"
+libsqlite3-sys = { version = "0.30", features = ["sqlcipher"] }
 
 [dev-dependencies]
-# nextest runs these via the tool installed earlier
+tempfile = "3"
+
 
 
