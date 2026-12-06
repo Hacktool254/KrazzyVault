@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ─── KrazzyVault Design Tokens ──────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --kv-bg:              #0A0A0F;   /* Vault Black — app background */
+  --kv-surface:         #111118;   /* Surface Dark — cards, rows */
+  --kv-surface-el:      #1A1A24;   /* Surface Elevated — hover, inputs, dropdowns */
+
+  /* Borders */
+  --kv-border:          rgba(255,255,255,0.07);   /* whisper — default structural */
+  --kv-border-active:   rgba(255,255,255,0.15);   /* focused / hovered elements */
+
+  /* Text */
+  --kv-ink:             #F0F0F5;   /* primary — off-white */
+  --kv-ink-2:           #8A8A9E;   /* secondary — descriptions, metadata */
+  --kv-ink-3:           #4A4A5E;   /* muted — placeholders, disabled */
+
+  /* Accent — ONE only */
+  --kv-accent:          #00C896;   /* Teal — CTAs, active, TOTP ring */
+  --kv-accent-dim:      #007A5C;   /* Teal pressed/hover */
+  --kv-accent-ghost:    rgba(0,200,150,0.12); /* selected row fill */
+
+  /* Semantic */
+  --kv-danger:          #E05252;   /* breached, destructive */
+  --kv-warning:         #D4944A;   /* weak, reused */
+  --kv-success:         #4ADE80;   /* health good, sync ok */
+
+  /* Spacing (8pt grid) */
+  --kv-s1: 4px;
+  --kv-s2: 8px;
+  --kv-s3: 12px;
+  --kv-s4: 16px;
+  --kv-s5: 20px;
+  --kv-s6: 24px;
+  --kv-s8: 32px;
+  --kv-s10: 40px;
+  --kv-s12: 48px;
+
+  /* Radii */
+  --kv-r-sm: 4px;
+  --kv-r:    8px;
+  --kv-r-lg: 12px;
+  --kv-r-xl: 16px;
+  --kv-r-full: 9999px;
+
+  /* Typography */
+  --kv-font-sans: 'Geist', 'IBM Plex Sans', system-ui, sans-serif;
+  --kv-font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+
+  /* Motion */
+  --kv-ease: cubic-bezier(0.2, 0, 0, 1);
+  --kv-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Tailwind v4 theme wiring ───────────────────────────────────────────── */
+@theme {
+  --color-kv-bg:           var(--kv-bg);
+  --color-kv-surface:      var(--kv-surface);
+  --color-kv-surface-el:   var(--kv-surface-el);
+  --color-kv-ink:          var(--kv-ink);
+  --color-kv-ink-2:        var(--kv-ink-2);
+  --color-kv-ink-3:        var(--kv-ink-3);
+  --color-kv-accent:       var(--kv-accent);
+  --color-kv-accent-dim:   var(--kv-accent-dim);
+  --color-kv-danger:       var(--kv-danger);
+  --color-kv-warning:      var(--kv-warning);
+  --color-kv-success:      var(--kv-success);
+  --font-family-sans:      var(--kv-font-sans);
+  --font-family-mono:      var(--kv-font-mono);
+}
+
+/* ─── Base resets ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--kv-bg);
+  color: var(--kv-ink);
+  font-family: var(--kv-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Allow text selection only in designated zones */
+.kv-selectable { user-select: text; }
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--kv-border-active); border-radius: 2px; }
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--kv-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Layout density ─────────────────────────────────────────────────────── */
+.kv-compact { --kv-s4: 12px; --kv-s6: 16px; --kv-s8: 24px; }
+.kv-comfortable { /* defaults — no overrides needed */ }
+.kv-spacious { --kv-s4: 20px; --kv-s6: 28px; --kv-s8: 40px; }
+
+/* ─── Animation speed ────────────────────────────────────────────────────── */
+:root { --kv-anim-speed: 1; }
+
+/* ─── Skip link for keyboard a11y ────────────────────────────────────────── */
+.kv-skip-link {
+  position: absolute;
+  top: -40px;
+  left: 8px;
+  padding: 8px 16px;
+  background: var(--kv-accent);
+  color: var(--kv-bg);
+  border-radius: var(--kv-r);
+  font-size: 14px;
+  z-index: 999;
+  transition: top 100ms;
+}
+.kv-skip-link:focus { top: 8px; }
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* TOTP ring: disable stroke transition, keep static display */
+  circle[stroke-dasharray] {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrazzyVault</title>
+  <style>
+    :root {
+      --bg: #0A0A0F;
+      --surface: #111118;
+      --surface-el: #1A1A24;
+      --border: rgba(255,255,255,0.07);
+      --border-active: rgba(255,255,255,0.15);
+      --ink: #F0F0F5;
+      --ink2: #8A8A9E;
+      --ink3: #4A4A5E;
+      --accent: #00C896;
+      --danger: #E05252;
+      --warning: #D4944A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 360px;
+      min-height: 200px;
+      max-height: 500px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      overflow-x: hidden;
+    }
+    #root { display: flex; flex-direction: column; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

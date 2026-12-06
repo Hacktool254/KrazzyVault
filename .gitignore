@@ -9,16 +9,23 @@ lerna-debug.log*
 
 # Node modules
 node_modules/
-krazzyvault/node_modules/
 
 # Build outputs
 dist/
-krazzyvault/dist/
-krazzyvault/dist-ssr/
+dist-ssr/
 
-# Rust / Tauri generated
-krazzyvault/src-tauri/target/
-krazzyvault/src-tauri/gen/schemas/
+# Rust / Tauri
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/schemas/
+apps/desktop/src-tauri/.tauri
+
+# Expo / React Native
+apps/mobile/.expo/
+apps/mobile/android/
+apps/mobile/ios/
+
+# Convex generated
+convex/_generated/
 
 # Environment files
 .env
@@ -26,7 +33,7 @@ krazzyvault/src-tauri/gen/schemas/
 .env.*.local
 *.local
 
-# Editor directories and files
+# Editor
 .vscode/*
 !.vscode/extensions.json
 .idea/
@@ -36,6 +43,3 @@ krazzyvault/src-tauri/gen/schemas/
 *.njsproj
 *.sln
 *.sw?
-
-# Tauri state
-krazzyvault/src-tauri/.tauri

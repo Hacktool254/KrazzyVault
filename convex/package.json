@@ -1,0 +1,16 @@
+{
+  "name": "@krazzyvault/convex",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "convex dev",
+    "deploy": "convex deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "convex": "^1.17.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}
